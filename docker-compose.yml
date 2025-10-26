@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  odbc-size-check:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: odbc-size-check-container
+    platform: linux/amd64
+    volumes:
+      # Mount the current directory to /app in the container for development
+      - .:/app
+    env_file:
+      - .env
+    environment:
+      - PYTHONUNBUFFERED=1c
